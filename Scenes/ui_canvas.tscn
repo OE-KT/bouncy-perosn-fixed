@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://blp5wea3lvbgh"]
+
+[ext_resource type="Script" uid="uid://d4lgvn576gagr" path="res://UI.gd" id="1_n8k6l"]
+[ext_resource type="PackedScene" uid="uid://rupx5vqhysde" path="res://ui.tscn" id="2_m0g55"]
+
+[node name="UiCanvas" type="CanvasLayer" unique_id=268733564]
+script = ExtResource("1_n8k6l")
+
+[node name="UI" parent="." unique_id=1519590276 instance=ExtResource("2_m0g55")]

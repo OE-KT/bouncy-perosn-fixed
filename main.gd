@@ -1,5 +1,5 @@
 extends Node
-var mainScene = load("res://main.tscn")
+var mainScene = load("res://Scenes/main.tscn")
 func reset():
 	
 	

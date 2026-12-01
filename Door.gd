@@ -15,4 +15,10 @@ func openDoor(body: Node2D) -> void:
 	$MeshInstance2D.visible = false
 	button.pushedButton()
 	doorOpen = true
+	body.addIntractable(self)
 	pass # Replace with function body.
+func reset():
+	doorOpen = false
+	$CollisionShape2D.set_deferred("disabled", false)
+	$MeshInstance2D.visible = true
+	button.unpushButton()

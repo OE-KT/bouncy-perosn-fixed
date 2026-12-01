@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cq5kmc2x0hufw"]
+
+[ext_resource type="Script" uid="uid://d2023de7ojxsx" path="res://manhole.gd" id="1_ci73d"]
+[ext_resource type="Texture2D" uid="uid://c6x4jsefph8bs" path="res://CircleMaGroundedn.png" id="2_ib7jk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(274, 190.5)
+
+[node name="Manhole" type="Area2D" unique_id=807247286]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_ci73d")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=575728778]
+position = Vector2(-9, 25.75)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=720060440]
+position = Vector2(0, 12)
+scale = Vector2(4.84, 1.3599992)
+texture = ExtResource("2_ib7jk")
+
+[node name="TelportPos" type="Marker2D" parent="." unique_id=1782176277]
+position = Vector2(0, -214)
+
+[node name="ManholeRenable" type="Timer" parent="." unique_id=747503535]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="ManholeRenable" to="." method="_on_manhole_renable_timeout"]

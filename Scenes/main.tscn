@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://by2gim7oixm4k"]
+
+[ext_resource type="Script" uid="uid://b16i4ee72eflu" path="res://main.gd" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://cnbrshaefatgg" path="res://TestLevel.tscn" id="2_bo1nx"]
+
+[node name="Node" type="Node" unique_id=1050016887]
+script = ExtResource("1_bo1nx")
+
+[node name="TestLevel" parent="." unique_id=885801815 instance=ExtResource("2_bo1nx")]
