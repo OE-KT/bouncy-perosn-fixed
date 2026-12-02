@@ -32,7 +32,7 @@ var gravitySwapTimer : Timer
 @export var UI : CanvasLayer
 @export var deathPos : Marker2D
 @export var respawnOn = false
-
+@export var respawnPoint : Marker2D
 var intractedObjects = []
 func _physics_process(delta: float) -> void:
 	
@@ -124,13 +124,14 @@ func die():
 		$Sprite.texture = deathSprite
 		$Sprite.z_index = 2
 		#Temp Respawn Checkpoint Call
-		respawnCheckpoint()
+		#respawnCheckpoint()
 func _ready() -> void:
 	if(respawnOn):
-		position = get_parent().get_node("RespawnPoint").position
+		position = respawnPoint.position
 	#gravity = get_gravity()
 	gravitySwapTimer = $GravitySwapTimer
 	#currentUpDirectionTarget = up_direction
+	UI.connect("restartCheckpoint", respawnCheckpoint)
 func win():
 	dead = true
 	UI.winScreen()
@@ -159,4 +160,7 @@ func respawnCheckpoint():
 	
 	for object in intractedObjects:
 		object.reset()
+	intractedObjects = []
+func setCheckpoint(respawnPosition):
+	respawnPoint.position = respawnPosition
 	intractedObjects = []
