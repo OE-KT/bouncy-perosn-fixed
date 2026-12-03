@@ -34,6 +34,8 @@ var gravitySwapTimer : Timer
 @export var respawnOn = false
 @export var respawnPoint : Marker2D
 var intractedObjects = []
+
+signal playerRespawned
 func _physics_process(delta: float) -> void:
 	
 	#up_direction.y = lerp(up_direction.y,currentUpDirectionTarget.y, remap(gravitySwapTimer.time_left, gravitySwapTimer.wait_time, 0, 0, 1))
@@ -139,12 +141,14 @@ func resetVelocity():
 	velocity = Vector2(velocity.x,0)
 func flipGravity():
 	gravityFlipped = !gravityFlipped
+	
 	# Set the default gravity direction to `Vector2(0, 1)`.
 	#currentJumpVelosity = -currentJumpVelosity
 	#currentDiveSpeed = -currentDiveSpeed
 	
 	gravitySwapTimer.start()
 	up_direction.y = -up_direction.y
+	velocity = Vector2(velocity.x,velocity.y/1.5)
 func playerGravity() -> Vector2:
 	return Vector2(0, gravity * -up_direction.y)
 func addIntractable(node):
@@ -161,6 +165,7 @@ func respawnCheckpoint():
 	for object in intractedObjects:
 		object.reset()
 	intractedObjects = []
+	playerRespawned.emit()
 func setCheckpoint(respawnPosition):
 	respawnPoint.position = respawnPosition
 	intractedObjects = []

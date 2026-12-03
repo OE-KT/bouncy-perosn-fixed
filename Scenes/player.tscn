@@ -20,6 +20,7 @@ scale = Vector2(2.328125, 2.328125)
 texture = ExtResource("2_6t5aa")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1115907367]
+physics_interpolation_mode = 1
 shape = SubResource("CapsuleShape2D_2m5a4")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1833280530]
