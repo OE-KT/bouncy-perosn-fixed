@@ -1,22 +1,20 @@
 [gd_scene format=3 uid="uid://c2u2he5uo4rl2"]
 
-[ext_resource type="Texture2D" uid="uid://cemfb3wiffu5u" path="res://Sprites/OneWay.png" id="1_huggs"]
+[ext_resource type="Texture2D" uid="uid://dcayk0iqrt4qt" path="res://TileSets/OneWayPlatformSpriteSheet.png" id="1_huggs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(198.854, 80)
+size = Vector2(64, 64)
 
-[node name="OneWayPlatformUp" type="StaticBody2D" unique_id=186848943]
-scale = Vector2(1.9519736, 1.2656596)
+[node name="OneWayPlatformUpCenter" type="StaticBody2D" unique_id=186848943]
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=104668700]
-position = Vector2(-19.427032, -14)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_g4v7s")
 one_way_collision = true
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1701516507]
 texture_filter = 1
-position = Vector2(-19.427017, -15.000002)
 rotation = -3.1415927
-scale = Vector2(1.5535474, 1.28125)
 texture = ExtResource("1_huggs")
+region_enabled = true
+region_rect = Rect2(192, 64, 64, 64)

@@ -167,5 +167,5 @@ func respawnCheckpoint():
 	intractedObjects = []
 	playerRespawned.emit()
 func setCheckpoint(respawnPosition):
-	respawnPoint.position = respawnPosition
+	respawnPoint.global_position = respawnPosition
 	intractedObjects = []

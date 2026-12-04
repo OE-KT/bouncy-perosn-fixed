@@ -2,24 +2,20 @@
 
 [ext_resource type="Script" uid="uid://daxjd4sqcr2lh" path="res://spike_of_death.gd" id="1_ojhos"]
 [ext_resource type="Texture2D" uid="uid://i0di58rlc6hl" path="res://Spike.png" id="2_elroa"]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
-radius = 26.0
-height = 54.0
+[ext_resource type="Shape2D" uid="uid://d3r7p1kbhdmqo" path="res://Other Resorces/new_capsule_shape_2d.tres" id="3_elroa"]
 
 [node name="SpikeOfDeath" type="Area2D" unique_id=1479557073]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_ojhos")
-metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1632396181]
 texture_filter = 1
-position = Vector2(0, -19.000002)
-scale = Vector2(1.65625, 1.65625)
+position = Vector2(0, -9.536743e-07)
+scale = Vector2(1.081, 1.081)
 texture = ExtResource("2_elroa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=79486784]
-shape = SubResource("CapsuleShape2D_yf5fn")
+shape = ExtResource("3_elroa")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
