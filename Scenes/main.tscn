@@ -7,3 +7,4 @@
 script = ExtResource("1_bo1nx")
 
 [node name="TestLevel" parent="." unique_id=885801815 instance=ExtResource("2_bo1nx")]
+position = Vector2(-214, -566)

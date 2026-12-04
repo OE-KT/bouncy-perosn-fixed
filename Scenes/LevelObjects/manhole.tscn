@@ -145,6 +145,7 @@ autoplay = "default"
 
 [node name="TelportPos" type="Marker2D" parent="." unique_id=1782176277]
 position = Vector2(0, -214)
+gizmo_extents = 87.6
 
 [node name="ManholeRenable" type="Timer" parent="." unique_id=747503535]
 wait_time = 2.0

@@ -12,7 +12,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 	if(!enabled):
 		return
-	body.position = targetHole.getTelportPos()
+	body.global_position = targetHole.getTelportPos()
 	body.flipGravity()
 	disableManhole()
 	targetHole.disableManhole()

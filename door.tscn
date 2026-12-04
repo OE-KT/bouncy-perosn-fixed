@@ -16,11 +16,10 @@ gradient = SubResource("Gradient_lquwl")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2m5a4"]
 
-[node name="Door" type="AnimatableBody2D" unique_id=1775317267 node_paths=PackedStringArray("button")]
+[node name="Door" type="AnimatableBody2D" unique_id=1775317267]
 scale = Vector2(8.880003, 75.39001)
 script = ExtResource("1_ba8gm")
 moveAmmount = Vector2(0, -100)
-button = NodePath("")
 metadata/_edit_group_ = true
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1602540327]

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://buvaejj0hlfod"]
+
+[ext_resource type="Script" uid="uid://casu5t6wp67sl" path="res://new_door.gd" id="1_ucy74"]
+[ext_resource type="Texture2D" uid="uid://41447wntp80a" path="res://Sprites/Animations/lightning0000.png" id="2_uqrhs"]
+[ext_resource type="Texture2D" uid="uid://b4wx1vmfefpns" path="res://Sprites/Animations/lightning0001.png" id="3_y22t6"]
+[ext_resource type="Texture2D" uid="uid://wlhrfaimdfup" path="res://Sprites/Animations/lightning0002.png" id="4_oatk2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucy74"]
+size = Vector2(91.57, 1000)
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_g4v7s"]
+frames = 3
+speed_scale = 12.0
+frame_0/texture = ExtResource("2_uqrhs")
+frame_1/texture = ExtResource("3_y22t6")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("4_oatk2")
+frame_2/duration = 1.0
+
+[node name="NewDoor" type="StaticBody2D" unique_id=913993533]
+script = ExtResource("1_ucy74")
+doorLength = 1000
+metadata/_edit_group_ = true
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1882526691]
+position = Vector2(0, -500)
+shape = SubResource("RectangleShape2D_ucy74")
+
+[node name="Bottom" type="Marker2D" parent="." unique_id=2121376803]
+
+[node name="Top" type="Marker2D" parent="." unique_id=1595102133]
+position = Vector2(0, -1000)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1481549234]
+texture_filter = 1
+texture_repeat = 2
+points = PackedVector2Array(0, 0, 0, -1000)
+width = 128.915
+texture = SubResource("AnimatedTexture_g4v7s")
+texture_mode = 1

@@ -3,6 +3,7 @@ extends AnimatableBody2D
 @export var button : Node2D
 var doorOpen = false
 func _ready():
+	
 	button.connect("body_entered", openDoor)
 	
 func openDoor(body: Node2D) -> void:
