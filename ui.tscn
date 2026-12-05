@@ -113,6 +113,7 @@ label_settings = SubResource("LabelSettings_yf5fn")
 horizontal_alignment = 1
 
 [node name="GameBy" type="Label" parent="WinScreen" unique_id=1613377426]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.75200003
@@ -127,6 +128,7 @@ text = "Game By Kentaro Brooks"
 label_settings = SubResource("LabelSettings_xb563")
 
 [node name="HavenGameJam2" type="Label" parent="WinScreen" unique_id=1762946015]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -144,6 +146,7 @@ text = "Submitted For Haven Game Jam"
 label_settings = SubResource("LabelSettings_fyqef")
 
 [node name="GameBy2" type="Label" parent="WinScreen" unique_id=1125109830]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.75200003
@@ -157,6 +160,23 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_bvs68")
 text = "Bouncing Bob!!"
 label_settings = SubResource("LabelSettings_m6e0p")
+
+[node name="MainMenu" type="Button" parent="WinScreen" unique_id=1758151818]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 202.0
+offset_top = -450.0
+offset_right = 610.0
+offset_bottom = -337.0
+scale = Vector2(0.66166395, 0.66166395)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 72
+theme_override_styles/normal = SubResource("StyleBoxFlat_iwfq2")
+text = "Main Menu"
 
 [node name="Replay" type="Button" parent="WinScreen" unique_id=695734415]
 layout_mode = 1
@@ -173,3 +193,29 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 72
 theme_override_styles/normal = SubResource("StyleBoxFlat_iwfq2")
 text = "Replay"
+
+[node name="NextLevel" type="Button" parent="WinScreen" unique_id=1176971263]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -151.0
+offset_right = 557.0
+offset_bottom = -38.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 72
+theme_override_styles/normal = SubResource("StyleBoxFlat_iwfq2")
+text = "Next Level"
+
+[node name="ScreenTransision" type="ColorRect" parent="." unique_id=945058084]
+visible = false
+self_modulate = Color(0, 0, 0, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 1)

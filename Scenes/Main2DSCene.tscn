@@ -1,24 +1,13 @@
 [gd_scene format=3 uid="uid://cux543kdet4vq"]
 
+[ext_resource type="Script" uid="uid://b1uv1r2qsebb6" path="res://Scenes/Level/Level.gd" id="1_5k4wo"]
 [ext_resource type="PackedScene" uid="uid://b3craslfv23r7" path="res://Scenes/player.tscn" id="1_s23x7"]
+[ext_resource type="PackedScene" uid="uid://p7eto15seq3o" path="res://Scenes/Level/Sewers.tscn" id="2_6hmrm"]
 [ext_resource type="PackedScene" uid="uid://babs8osn6p0mt" path="res://button.tscn" id="2_hkh70"]
 [ext_resource type="PackedScene" uid="uid://c0v3o38e471sa" path="res://door.tscn" id="3_5lk6i"]
 [ext_resource type="PackedScene" uid="uid://bp1naielbcmyf" path="res://spike_of_death.tscn" id="4_y52yd"]
 [ext_resource type="PackedScene" uid="uid://blp5wea3lvbgh" path="res://Scenes/ui_canvas.tscn" id="5_yas01"]
-[ext_resource type="Script" uid="uid://bb5reobgeos8k" path="res://star.gd" id="7_nsb0o"]
-[ext_resource type="Texture2D" uid="uid://bxkqdgl8wbnva" path="res://StarAnimation/Star9.png" id="8_vuhxf"]
-[ext_resource type="Texture2D" uid="uid://ffdn6fg0c8wn" path="res://StarAnimation/Star1.png" id="9_bnh0k"]
-[ext_resource type="Texture2D" uid="uid://fqhhdlc3fm3x" path="res://StarAnimation/Star2.png" id="10_3iln5"]
-[ext_resource type="Texture2D" uid="uid://c05r5i667wmc5" path="res://StarAnimation/Star3.png" id="11_oejk4"]
-[ext_resource type="Texture2D" uid="uid://bh16xelkxougs" path="res://StarAnimation/Star4.png" id="12_7jh7x"]
-[ext_resource type="Texture2D" uid="uid://dqc0tn4q6hybb" path="res://StarAnimation/Star5.png" id="13_fusk2"]
-[ext_resource type="Texture2D" uid="uid://cs6cqgal1a27k" path="res://StarAnimation/Star6.png" id="14_lbmkn"]
-[ext_resource type="Texture2D" uid="uid://cg0ylku27egls" path="res://StarAnimation/Star7.png" id="15_smgme"]
-[ext_resource type="Texture2D" uid="uid://b2e11p6gdtu8n" path="res://StarAnimation/Star8.png" id="16_3inso"]
-[ext_resource type="Texture2D" uid="uid://b00qf0bu6bcyr" path="res://StarAnimation/Star10.png" id="17_m754j"]
-[ext_resource type="Texture2D" uid="uid://dgdtlrsfxa3rk" path="res://StarAnimation/Star11.png" id="18_0e7b8"]
-[ext_resource type="Texture2D" uid="uid://b1b7aw7ucc8bg" path="res://StarAnimation/Star12.png" id="19_arm8d"]
-[ext_resource type="Texture2D" uid="uid://kx6at822vl01" path="res://StarAnimation/Star13.png" id="20_ifrf6"]
+[ext_resource type="PackedScene" uid="uid://c2gtxme8x6i0g" path="res://Scenes/LevelObjects/goal.tscn" id="6_gsiyt"]
 [ext_resource type="Texture2D" uid="uid://y7ewqmkscmhc" path="res://Background.png" id="21_4dqe5"]
 [ext_resource type="Texture2D" uid="uid://bityuik4dny6x" path="res://Clouds.png" id="22_8bdeu"]
 [ext_resource type="AudioStream" uid="uid://li6bkfrsihgm" path="res://667336__felixblume__city-ambiance-with-traffic-hum-some-voices-at-a-distance-insect-and-cricket-sometimes-slight-wind-plane-at-the-beginning-recorded-in-pawhuska-oklahoma.wav" id="23_vu6qb"]
@@ -44,69 +33,18 @@ gradient = SubResource("Gradient_bvs68")
 background_mode = 1
 background_color = Color(1, 1, 1, 1)
 
-[sub_resource type="Gradient" id="Gradient_tl4cg"]
-offsets = PackedFloat32Array(0.6851852, 0.8518519)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 93.7
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("9_bnh0k")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_3iln5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_oejk4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_7jh7x")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_fusk2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("14_lbmkn")
-}, {
-"duration": 1.0,
-"texture": ExtResource("15_smgme")
-}, {
-"duration": 1.0,
-"texture": ExtResource("16_3inso")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_vuhxf")
-}, {
-"duration": 1.0,
-"texture": ExtResource("17_m754j")
-}, {
-"duration": 1.0,
-"texture": ExtResource("18_0e7b8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("19_arm8d")
-}, {
-"duration": 1.0,
-"texture": ExtResource("20_ifrf6")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 10.0
-}]
-
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
 font_size = 136
 font_color = Color(0, 0, 0, 1)
 
 [node name="Main" type="Node2D" unique_id=1685670072]
+script = ExtResource("1_5k4wo")
+nextLevelUp = ExtResource("2_6hmrm")
 
-[node name="Player" parent="." unique_id=1026409437 node_paths=PackedStringArray("UI", "deathPos") instance=ExtResource("1_s23x7")]
+[node name="Player" parent="." unique_id=1026409437 node_paths=PackedStringArray("UI", "deathPos", "respawnPoint") instance=ExtResource("1_s23x7")]
 UI = NodePath("../UiCanvas")
 deathPos = NodePath("../DeathMarkere")
+respawnPoint = NodePath("../RespawnPoint")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=155737330]
 position = Vector2(0, 434)
@@ -928,72 +866,8 @@ position = Vector2(0, 3699)
 
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=674501070]
 
-[node name="Star" type="Area2D" parent="." unique_id=1685027924]
+[node name="Goal" parent="." unique_id=1124519271 instance=ExtResource("6_gsiyt")]
 position = Vector2(25595, -13343)
-scale = Vector2(2.2799993, 2.2799993)
-collision_layer = 2
-collision_mask = 2
-script = ExtResource("7_nsb0o")
-metadata/_edit_group_ = true
-
-[node name="CollectParticals" type="CPUParticles2D" parent="Star" unique_id=842513576]
-texture_filter = 1
-emitting = false
-amount = 24
-texture = ExtResource("8_vuhxf")
-lifetime = 4.64
-one_shot = true
-speed_scale = 3.54
-explosiveness = 1.0
-randomness = 0.37
-emission_shape = 2
-emission_sphere_radius = 0.01
-direction = Vector2(1, 7.91)
-spread = 180.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 97.18
-initial_velocity_max = 185.89
-angular_velocity_min = -156.83
-angular_velocity_max = 720.0
-radial_accel_min = -59.6
-radial_accel_max = 35.99
-tangential_accel_min = -100.0
-tangential_accel_max = 101.15
-damping_min = 16.15
-damping_max = 55.0
-scale_amount_min = 0.0
-color_ramp = SubResource("Gradient_tl4cg")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Star" unique_id=1196911602]
-shape = SubResource("CircleShape2D_g4v7s")
-
-[node name="StarSprite" type="AnimatedSprite2D" parent="Star" unique_id=1436313681]
-texture_filter = 1
-scale = Vector2(1.5999994, 1.5999994)
-sprite_frames = SubResource("SpriteFrames_g4v7s")
-frame_progress = 0.9996776
-
-[node name="StarParticals" type="CPUParticles2D" parent="Star" unique_id=138848526]
-texture_filter = 1
-amount = 24
-texture = ExtResource("17_m754j")
-lifetime = 1.01
-speed_scale = 0.37
-randomness = 0.37
-emission_shape = 2
-emission_sphere_radius = 93.75
-gravity = Vector2(0, 0)
-initial_velocity_min = 69.31
-initial_velocity_max = 148.51
-radial_accel_min = -59.6
-radial_accel_max = -55.1
-tangential_accel_min = -100.0
-tangential_accel_max = 101.15
-scale_amount_min = 0.0
-scale_amount_max = 2.0
-
-[node name="Auido" type="AudioStreamPlayer2D" parent="Star" unique_id=45902368]
-volume_db = 15.551
 
 [node name="Sky" type="Parallax2D" parent="." unique_id=1577430009]
 repeat_size = Vector2(1240, 920)
@@ -1066,10 +940,18 @@ rotation = -0.16998173
 text = "Spikes are a little dangerous..."
 label_settings = SubResource("LabelSettings_g4v7s")
 
+[node name="Label6" type="Label" parent="." unique_id=1335872750]
+z_index = -2
+offset_left = 15980.0
+offset_top = -1310.0
+offset_right = 18451.0
+offset_bottom = -1068.0
+rotation = -0.005923398
+text = "Press [W] and [S] to look up and down."
+label_settings = SubResource("LabelSettings_g4v7s")
+
 [node name="SpikeOfDeath18" parent="." unique_id=1389730690 instance=ExtResource("4_y52yd")]
 position = Vector2(10174, -120)
 
 [node name="SpikeOfDeath19" parent="." unique_id=1218146918 instance=ExtResource("4_y52yd")]
 position = Vector2(10766, -699)
-
-[connection signal="body_entered" from="Star" to="Star" method="_on_body_entered"]

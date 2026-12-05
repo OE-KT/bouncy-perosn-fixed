@@ -134,9 +134,9 @@ func _ready() -> void:
 	gravitySwapTimer = $GravitySwapTimer
 	#currentUpDirectionTarget = up_direction
 	UI.connect("restartCheckpoint", respawnCheckpoint)
-func win():
+func win(endOfDemo):
 	dead = true
-	UI.winScreen()
+	UI.winScreen(endOfDemo)
 func resetVelocity():
 	velocity = Vector2(velocity.x,0)
 func flipGravity():
@@ -163,7 +163,9 @@ func respawnCheckpoint():
 	dead = false
 	
 	for object in intractedObjects:
-		object.reset()
+		if(object):
+			
+			object.reset()
 	intractedObjects = []
 	playerRespawned.emit()
 func setCheckpoint(respawnPosition):

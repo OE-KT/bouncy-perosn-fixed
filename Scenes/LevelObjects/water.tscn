@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dpk8hed01iyu1"]
+
+[ext_resource type="Texture2D" uid="uid://bu1niuiq7j7p4" path="res://Sprites/SewegeWater.png" id="1_ldoup"]
+
+[node name="Water" type="Sprite2D" unique_id=932199332]
+texture = ExtResource("1_ldoup")

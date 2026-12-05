@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://c05x551g4fpu2" path="res://Scenes/LevelObjects/OneWayPlatforms/Down/one_way_platform_downNoDict.tscn" id="13_1i5i8"]
 [ext_resource type="PackedScene" uid="uid://p0nwirrc0uid" path="res://Scenes/LevelObjects/OneWayPlatforms/Down/one_way_platform_downSideL.tscn" id="14_chh0j"]
 [ext_resource type="PackedScene" uid="uid://cvl16two2pjpb" path="res://Scenes/LevelObjects/OneWayPlatforms/Down/one_way_platform_downSideR.tscn" id="15_scrh1"]
+[ext_resource type="PackedScene" uid="uid://73nucxq0goq0" path="res://Scenes/LevelObjects/water_top.tscn" id="16_vtqvm"]
+[ext_resource type="PackedScene" uid="uid://dpk8hed01iyu1" path="res://Scenes/LevelObjects/water.tscn" id="17_s6ap0"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_m132x"]
 tile_data = PackedInt32Array(0, 6, 196608, 1, 6, 65536, 2, 6, 262144)
@@ -474,6 +476,11 @@ scenes/2/scene = ExtResource("13_1i5i8")
 scenes/3/scene = ExtResource("14_chh0j")
 scenes/4/scene = ExtResource("15_scrh1")
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_s21rm"]
+resource_name = "Water"
+scenes/1/scene = ExtResource("16_vtqvm")
+scenes/3/scene = ExtResource("17_s6ap0")
+
 [resource]
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
@@ -497,5 +504,6 @@ sources/4 = SubResource("TileSetAtlasSource_rj4us")
 sources/5 = SubResource("TileSetAtlasSource_uo51d")
 sources/6 = SubResource("TileSetScenesCollectionSource_wg5b7")
 sources/7 = SubResource("TileSetScenesCollectionSource_bonit")
+sources/8 = SubResource("TileSetScenesCollectionSource_s21rm")
 pattern_0 = SubResource("TileMapPattern_m132x")
 pattern_1 = SubResource("TileMapPattern_4gr40")

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://73nucxq0goq0"]
+
+[ext_resource type="Texture2D" uid="uid://cahxd5y56rvk6" path="res://Sprites/Animations/Sewege.png" id="1_4gbge"]
+[ext_resource type="Script" uid="uid://bdvj3cfqrhk4q" path="res://Spike.gd" id="1_7y2hu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7y2hu"]
+atlas = ExtResource("1_4gbge")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cc36f"]
+atlas = ExtResource("1_4gbge")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bst48"]
+atlas = ExtResource("1_4gbge")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqt3i"]
+atlas = ExtResource("1_4gbge")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7y2hu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cc36f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bst48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqt3i")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="WaterTop" type="Area2D" unique_id=1399793606]
+texture_filter = 1
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_7y2hu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1249078803]
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=565320381]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.6840334
+
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
